@@ -1,0 +1,35 @@
+name: "ZeroLeak MCP & Secret Guard"
+description: "100% offline zero-dependency scanner for MCP tool poisoning, prompt injection, and Web3/API secret leaks in PRs."
+author: "BreezeKitten"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  path:
+    description: "Repository path to scan"
+    required: false
+    default: "."
+  fail-on:
+    description: "Fail workflow on severity threshold: high, medium, low, or none"
+    required: false
+    default: "high"
+  exclude:
+    description: "Comma-separated glob patterns to exclude"
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run ZeroLeak MCP & Secret Guard
+      shell: bash
+      run: |
+        ARGS=("${{ inputs.path }}" "--fail-on" "${{ inputs.fail-on }}" "--github-annotations")
+        if [ -n "${{ inputs.exclude }}" ]; then
+          IFS=',' read -ra EXCL <<< "${{ inputs.exclude }}"
+          for pat in "${EXCL[@]}"; do
+            ARGS+=("--exclude" "$pat")
+          done
+        fi
+        python3 "${{ github.action_path }}/zeroleak_guard.py" "${ARGS[@]}"
