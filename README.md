@@ -52,7 +52,6 @@ Add `# zeroleak-ignore` on any intentional synthetic test line to suppress a rul
 ## Companion Live Security Tools (Zero-Account / Base USDC)
 
 - **Browser Secret & Log Scrubber (0 bytes uploaded):** [ZeroLeak Web Scrubber](https://zeroleak.x402-edge-tools.workers.dev) — clean `.env`, `.har`, Kubernetes YAML, SQL dumps, and Web3 logs locally in your browser.
-- **Base Mainnet Wallet Approval Audit:** [Base Wallet Hygiene Check](https://base-hygiene.x402-edge-tools.workers.dev) — instant ERC-20 unlimited approval scanner on Base.
 - **Hosted Remote MCP Security Scanner (x402 API):** [`/api/mcp-security-scan`](https://x402-agent-toolkit.x402-edge-tools.workers.dev) — scan live remote Streamable HTTP MCP servers (`initialize` + `tools/list`) before your AI agent connects ([Open-Source Toolkit](https://github.com/BreezeKitten/x402-agent-toolkit)).
 
 ## License
